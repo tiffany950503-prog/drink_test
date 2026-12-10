@@ -93,7 +93,7 @@
       <ellipse cx="70" cy="${BOT + 8}" rx="46" ry="8" fill="#000" opacity=".22"/>
       ${steam}
       <!-- 粗吸管 -->
-      <rect x="78" y="-14" width="13" height="120" rx="5" transform="rotate(12 84 40)" fill="${o.straw || "#e8423a"}"/>
+      <rect x="78" y="-14" width="13" height="120" rx="5" transform="rotate(12 84 40)" fill="${o.straw || "#4a9465"}"/>
       <rect x="80" y="-14" width="3.5" height="120" rx="2" transform="rotate(12 84 40)" fill="#fff" fill-opacity=".45"/>
       <g clip-path="url(#${id}c)">
         <rect x="0" y="0" width="140" height="240" fill="#f6f1e6" fill-opacity=".35"/>
@@ -106,10 +106,10 @@
       <path d="M20 ${TOP} L120 ${TOP} L108 ${BOT} Q70 ${BOT + 8} 32 ${BOT} Z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
       <!-- 封口膜 -->
       <ellipse cx="70" cy="${TOP}" rx="52" ry="11" fill="#fffaf0" stroke="#d9cdb6" stroke-width="1.5"/>
-      <ellipse cx="70" cy="${TOP}" rx="40" ry="7.5" fill="none" stroke="#c4202b" stroke-width="1.6" stroke-dasharray="3 3"/>
-      <text x="70" y="${TOP + 3.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#c4202b" font-family="Noto Serif TC, serif">一沐日</text>
+      <ellipse cx="70" cy="${TOP}" rx="40" ry="7.5" fill="none" stroke="#3d7f56" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <text x="70" y="${TOP + 3.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#3d7f56" font-family="Noto Serif TC, serif">一沐日</text>
       <!-- 杯身小貼紙 -->
-      ${o.tag ? `<g transform="translate(30 112) rotate(-8)"><rect width="38" height="20" rx="3" fill="#fff6dc" stroke="#c4202b" stroke-width="1.4"/><text x="19" y="14" text-anchor="middle" font-size="11" font-weight="900" fill="#c4202b" font-family="Noto Sans TC, sans-serif">${o.tag}</text></g>` : ""}
+      ${o.tag ? `<g transform="translate(30 112) rotate(-8)"><rect width="38" height="20" rx="3" fill="#fff6dc" stroke="#3d7f56" stroke-width="1.4"/><text x="19" y="14" text-anchor="middle" font-size="11" font-weight="900" fill="#3d7f56" font-family="Noto Sans TC, sans-serif">${o.tag}</text></g>` : ""}
     </svg>`;
   };
 })();
