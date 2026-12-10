@@ -159,7 +159,7 @@
   }, 1000);
 
   /* ================= LED 跑馬燈 ================= */
-  const msgs = ["高讚塔烏龍綠・獨家九層塔奶蓋", "呷飽未？來一杯", "來店、外送皆享買 10 送 1", "逮丸＝台灣・Tâi-oân", "鮮奶茶用 100% 台灣牧場鮮乳", "粉粿 Q 彈・黑糖香", "鮮奶系列可免費換燕麥奶", "好天氣，就是一沐日"];
+  const msgs = ["全台首創草仔粿・獨特台灣味粉粿", "新品・牡丹高山青", "呷飽未？來一杯", "來店、外送皆享買 10 送 1", "逮丸＝台灣・Tâi-oân", "鮮奶茶用 100% 台灣牧場鮮乳", "粉粿 Q 彈・黑糖香", "鮮奶系列可免費換燕麥奶", "好天氣，就是一沐日"];
   const line = msgs.map((m) => `<span>${m}</span><i>✦</i>`).join("");
   $("#led-track").innerHTML = line + line;
 
@@ -195,7 +195,8 @@
     const HOT = M.ice.indexOf("熱"), MICRO = M.ice.indexOf("微冰");
     if (d.fixedSugarIce) { st.sugar = -1; st.ice = -1; }
     else {
-      if (st.sugar < 0) st.sugar = d.tip === "推薦一分甜" ? 4 : d.tip === "推薦五分甜" ? 2 : 2;
+      const OK = [M.sugar.indexOf("正常甜"), M.sugar.indexOf("五分甜")];
+      if (st.sugar < 0 || (d.sugarLimit && !OK.includes(st.sugar))) st.sugar = 2;
       if (d.fixedIce) st.ice = MICRO;
       else if (st.ice < 0 || (st.ice === HOT && !d.hot)) st.ice = 1;
     }
@@ -211,11 +212,12 @@
       (i, d) => { st.drink = d; st.tops.clear(); st.sugar = -1; st.ice = -1; },
       (d) => `${d.rec ? '<i class="rec">推</i>' : ""}${d.name}<small>$${d.price}</small>`);
     const lockSugar = d0.fixedSugarIce, lockIce = d0.fixedSugarIce || d0.fixedIce;
-    chips($("#mx-sugar"), M.sugar, (i) => i === st.sugar, (i) => (st.sugar = i), (x) => x, () => lockSugar);
+    chips($("#mx-sugar"), M.sugar, (i) => i === st.sugar, (i) => (st.sugar = i), (x) => x,
+      (i, x) => lockSugar || (d0.sugarLimit && !["正常甜", "五分甜"].includes(x)));
     chips($("#mx-ice"), M.ice, (i) => i === st.ice, (i) => (st.ice = i), (x) => x,
       (i, x) => lockIce || (x === "熱" && !d0.hot));
     const rule = [
-      d0.fixedSugarIce && "這杯固定冰糖量",
+      d0.fixedSugarIce && "這杯固定糖冰量",
       d0.fixedIce && "這杯固定微冰",
       d0.tip,
       !d0.hot && !d0.fixedSugarIce && "這杯只有冰飲",
@@ -282,7 +284,7 @@
 
   /* ================= 價目板 ================= */
   const marks = (d) => [
-    d.fixedSugarIce && '<em class="tagm">固定冰糖量</em>',
+    d.fixedSugarIce && '<em class="tagm">固定糖冰量</em>',
     d.fixedIce && '<em class="tagm">固定微冰</em>',
     d.tip && `<em class="tagm">${d.tip}</em>`,
     d.caffeine === "無咖啡因" && '<em class="tagm dk">無咖啡因</em>',
