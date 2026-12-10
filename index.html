@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>一沐日・台味手搖｜轉一桌好茶（概念設計）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== 導覽列：像老店門楣的招牌 ===== -->
+  <header class="nav">
+    <a class="logo" href="#top" aria-label="回到頂端">
+      <span class="logo-stamp">一沐日</span>
+      <span class="logo-sub">台味手搖<br/>概念菜單</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#top" class="active">招牌</a>
+      <a href="#mix">自己調</a>
+      <a href="#menu">價目板</a>
+      <a href="#toppings">配料</a>
+      <a href="#calendar">今日宜</a>
+    </nav>
+    <a class="nav-cta" href="#mix">來一杯 <span>→</span></a>
+  </header>
+
+  <!-- ===== Hero：辦桌圓桌 ===== -->
+  <section class="hero" id="top">
+    <div class="hero-grille" aria-hidden="true"></div>
+
+    <div class="hero-text">
+      <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-chn">好<br/>天</span>一沐日 · 轉一桌台味好茶</p>
+      <p class="counter"><b id="h-idx">01</b> / <span id="h-total">08</span><span class="counter-line"></span><span id="h-cat">草仔粿系列</span></p>
+      <h1 class="h-name" id="h-name"><span>逮丸</span><em>奶茶</em></h1>
+      <p class="h-desc" id="h-desc"></p>
+      <div class="h-row">
+        <div class="h-price"><small>大杯</small><b>$<span id="h-price">75</span></b></div>
+        <button class="btn-paper" id="h-view">看杯裡有什麼 →</button>
+      </div>
+      <div class="h-ctrl">
+        <button class="round" id="h-prev" aria-label="上一杯">←</button>
+        <div class="dashes" id="h-dashes"></div>
+        <button class="round" id="h-next" aria-label="下一杯">→</button>
+      </div>
+      <p class="hint"><span class="hint-dot"></span>拖曳圓桌轉一轉 · 點杯子看配料</p>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table" id="table">
+        <svg class="table-svg" viewBox="0 0 1000 1000" aria-hidden="true">
+          <defs>
+            <!-- 客家花布 -->
+            <pattern id="hakka" width="140" height="140" patternUnits="userSpaceOnUse">
+              <rect width="140" height="140" fill="#c4202b"/>
+              <g transform="translate(36 38)">
+                <ellipse cx="-20" cy="10" rx="16" ry="7" fill="#1f7a4c" transform="rotate(-30 -20 10)"/>
+                <ellipse cx="22" cy="14" rx="15" ry="6" fill="#2a9a5d" transform="rotate(35 22 14)"/>
+                <circle r="22" fill="#f07ea6"/><circle r="15" fill="#f6b3c9"/><circle r="8" fill="#ffe36a"/>
+                <circle cx="-9" cy="-10" r="4" fill="#fff" opacity=".6"/>
+              </g>
+              <g transform="translate(106 104)">
+                <ellipse cx="-18" cy="-12" rx="14" ry="6" fill="#2a9a5d" transform="rotate(25 -18 -12)"/>
+                <ellipse cx="18" cy="12" rx="14" ry="6" fill="#1f7a4c" transform="rotate(-40 18 12)"/>
+                <circle r="18" fill="#2f6db3"/><circle r="12" fill="#7fb0e8"/><circle r="5" fill="#fff6d0"/>
+              </g>
+              <g fill="#fff" opacity=".9">
+                <circle cx="104" cy="30" r="5"/><circle cx="111" cy="30" r="3"/><circle cx="97" cy="30" r="3"/><circle cx="104" cy="23" r="3"/><circle cx="104" cy="37" r="3"/>
+                <circle cx="30" cy="112" r="4"/><circle cx="36" cy="112" r="2.5"/><circle cx="24" cy="112" r="2.5"/><circle cx="30" cy="106" r="2.5"/><circle cx="30" cy="118" r="2.5"/>
+              </g>
+              <circle cx="70" cy="72" r="3" fill="#ffe36a"/>
+              <circle cx="8" cy="70" r="2.5" fill="#ffe36a"/>
+            </pattern>
+            <radialGradient id="glass" cx="40%" cy="35%" r="75%">
+              <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+              <stop offset=".55" stop-color="#e9f4f0" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#9fc7bb" stop-opacity=".35"/>
+            </radialGradient>
+            <radialGradient id="shade" cx="50%" cy="50%" r="50%">
+              <stop offset=".8" stop-color="#000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000" stop-opacity=".35"/>
+            </radialGradient>
+            <path id="ring" d="M500,500 m-318,0 a318,318 0 1,1 636,0 a318,318 0 1,1 -636,0"/>
+          </defs>
+          <circle cx="500" cy="500" r="496" fill="url(#hakka)"/>
+          <circle cx="500" cy="500" r="496" fill="url(#shade)"/>
+          <!-- 桌巾滾邊 -->
+          <circle cx="500" cy="500" r="486" fill="none" stroke="#ffd34d" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+          <!-- 玻璃轉盤 -->
+          <circle cx="500" cy="500" r="400" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".7" stroke-width="3"/>
+          <circle cx="500" cy="500" r="392" fill="none" stroke="#2f5d50" stroke-opacity=".25" stroke-width="2"/>
+          <path d="M240 300 A330 330 0 0 1 420 170" stroke="#fff" stroke-opacity=".55" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <text class="ring-text"><textPath href="#ring" startOffset="0">一沐日 · 好天氣來一杯 · 粉粿 Q 彈 · 草仔粿香 · 甜度冰塊隨你調 · 呷飽未？來一杯 · </textPath></text>
+          <circle cx="500" cy="500" r="120" fill="#fff8ea" fill-opacity=".55" stroke="#c4202b" stroke-width="3" stroke-dasharray="6 8"/>
+          <text x="500" y="488" text-anchor="middle" class="center-big">一沐日</text>
+          <text x="500" y="530" text-anchor="middle" class="center-small">A NICE HOLIDAY · TAIWAN</text>
+        </svg>
+        <div class="diamond" aria-hidden="true"><span>春</span></div>
+        <div class="cups" id="cups"></div>
+      </div>
+      <div class="open-pill"><span class="led"></span>今仔日有開 · 甜度冰塊可調</div>
+    </div>
+
+    <div class="pop" id="pop" hidden>
+      <button class="pop-x" id="pop-x" aria-label="關閉">×</button>
+      <p class="pop-k">杯裡有什麼</p>
+      <h3 id="pop-name"></h3>
+      <ul id="pop-list"></ul>
+    </div>
+  </section>
+
+  <!-- ===== LED 跑馬燈 ===== -->
+  <div class="led-ticker" aria-hidden="true">
+    <div class="led-track" id="led-track"></div>
+  </div>
+
+  <!-- ===== 自己調一杯 ===== -->
+  <section class="mix" id="mix">
+    <div class="sec-head">
+      <p class="sec-k">STEP BY STEP · 點單</p>
+      <h2>自己調一杯</h2>
+      <p class="sec-sub">選茶、甜度、冰塊、加料，杯子跟點單會一起變。</p>
+    </div>
+
+    <div class="mix-grid">
+      <div class="mix-form">
+        <fieldset>
+          <legend><span class="step">一</span>選一杯</legend>
+          <div class="chips" id="mx-drink"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step">二</span>甜度</legend>
+          <div class="chips" id="mx-sugar"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step">三</span>冰塊</legend>
+          <div class="chips" id="mx-ice"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span class="step">四</span>加料 <small>(可複選)</small></legend>
+          <div class="chips" id="mx-top"></div>
+        </fieldset>
+      </div>
+
+      <div class="mix-cup" id="mx-cup"></div>
+
+      <div class="slip">
+        <div class="slip-head">
+          <b>點 單</b><span>NO. <span id="slip-no">0001</span></span>
+        </div>
+        <div class="slip-body" id="slip-body"></div>
+        <div class="slip-total"><span>小計</span><b>$<span id="slip-sum">0</span></b></div>
+        <button class="btn-red" id="mx-add">加到這次的單 ＋</button>
+        <div class="cart" id="cart"></div>
+        <div class="slip-stamp" id="slip-stamp">收到</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 價目板 ===== -->
+  <section class="menu" id="menu">
+    <div class="sec-head light">
+      <p class="sec-k">MENU BOARD · 價目表</p>
+      <h2>老店價目板</h2>
+      <p class="sec-sub">大杯價格，整理自網路公開資料，實際以門市公告為準。</p>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- ===== 配料：柑仔店玻璃罐 ===== -->
+  <section class="tops" id="toppings">
+    <div class="sec-head">
+      <p class="sec-k">TOPPINGS · 柑仔店</p>
+      <h2>罐子裡的台味</h2>
+      <p class="sec-sub">滑過或點一下罐子，蓋子會打開。</p>
+    </div>
+    <div class="jars" id="jars"></div>
+    <div class="shelf" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===== 今日宜：撕日曆 ===== -->
+  <section class="cal-sec" id="calendar">
+    <div class="cal-copy">
+      <p class="sec-k">DAILY · 農民曆</p>
+      <h2>今日宜，喝一杯</h2>
+      <p class="sec-sub">撕一張日曆，看看今天適合喝什麼。</p>
+      <button class="btn-paper dark" id="cal-tear">撕一張 ↓</button>
+    </div>
+    <div class="cal" id="cal">
+      <div class="cal-ring"><i></i><i></i></div>
+      <div class="cal-stack" id="cal-stack"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="tile-strip" aria-hidden="true"></div>
+    <div class="foot-in">
+      <div>
+        <p class="foot-logo">一沐日</p>
+        <p>台味手搖 · 轉一桌好茶</p>
+      </div>
+      <p class="foot-note">這是一頁非官方的概念設計練習，品牌名稱與菜單屬原品牌所有；價格為網路資料整理，實際以門市公告為準。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/cup.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
