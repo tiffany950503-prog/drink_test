@@ -37,6 +37,12 @@
           <ellipse rx="${s}" ry="${s * 0.82}" fill="#4f7d2f"/>
           <ellipse rx="${s * 0.86}" ry="${s * 0.66}" fill="#6b9a3e"/>
           <ellipse cx="${-s * 0.35}" cy="${-s * 0.3}" rx="${s * 0.3}" ry="${s * 0.18}" fill="#d8efb0" fill-opacity=".7"/></g>`;
+      } else if (kind === "aloe") {
+        const s = 11 + r() * 4, a = (r() - 0.5) * 40;
+        out += `<rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="3" transform="translate(${x} ${y}) rotate(${a})" fill="#f4fbef" fill-opacity=".75" stroke="#cfe6c4" stroke-width="1"/>`;
+      } else if (kind === "xiancao") {
+        const s = 14 + r() * 5, a = (r() - 0.5) * 40;
+        out += `<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" rx="3" fill="#1d1a17"/><rect x="${-s / 2 + 2}" y="${-s / 2 + 2}" width="${s * 0.4}" height="${s * 0.25}" rx="2" fill="#fff" fill-opacity=".3"/></g>`;
       } else if (kind === "pearl") {
         const s = 5 + r() * 1.5;
         out += `<circle cx="${x}" cy="${y}" r="${s}" fill="#9b4f16"/><circle cx="${x - 1.6}" cy="${y - 1.8}" r="${s * 0.35}" fill="#ffd9a0" fill-opacity=".8"/>`;
@@ -46,8 +52,15 @@
   }
 
   function iceCubes(r, level, surface) {
-    const n = { "正常冰": 6, "少冰": 4, "微冰": 2, "去冰": 0, "溫": 0 }[level] ?? 4;
     let out = "";
+    if (level === "去冰(小碎冰)") { // 小碎冰
+      for (let i = 0; i < 9; i++) {
+        const y = surface + 6 + r() * 26, [l, rr] = edge(y), x = l + 10 + r() * (rr - l - 20), s = 5 + r() * 3;
+        out += `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="1.5" fill="#fff" fill-opacity=".5"/>`;
+      }
+      return out;
+    }
+    const n = { "正常冰": 6, "少冰": 4, "微冰": 2 }[level] ?? 0;
     for (let i = 0; i < n; i++) {
       const y = surface + 8 + r() * 46;
       const [l, rr] = edge(y);
@@ -61,12 +74,12 @@
   window.cupSVG = function (o) {
     const id = "c" + ++uid;
     const r = rng(hash((o.id || "") + (o.ice || "") + (o.toppings || []).join()));
-    const warm = o.ice === "溫";
-    const surface = 64;
-    const tops = (o.toppings || []);
+    const warm = o.ice === "熱";
+    const surface = o.foam ? 84 : 64;
+    const tops = (o.toppings || []).flatMap((k) => (k === "double" ? ["fenkuei", "pearl"] : [k]));
     let toppingSvg = "";
     tops.forEach((k, i) => {
-      const n = k === "pearl" ? 14 : k === "caoguo" ? 5 : 7;
+      const n = k === "pearl" ? 14 : k === "caoguo" ? 5 : k === "aloe" ? 9 : 7;
       toppingSvg += toppingShapes(k, r, n, 168 - i * 18, 204 - i * 4);
     });
     const [sl, sr] = edge(surface);
@@ -101,6 +114,9 @@
         <ellipse cx="70" cy="${surface}" rx="${(sr - sl) / 2}" ry="5" fill="#fff" fill-opacity=".25"/>
         ${iceCubes(r, o.ice || "少冰", surface)}
         ${toppingSvg}
+        ${o.foam ? `<rect x="0" y="${TOP}" width="140" height="${surface - TOP + 2}" fill="#fbf6ea"/>
+          <path d="M0 ${surface} q12 6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 V${surface - 6} H0 Z" fill="#fbf6ea"/>
+          ${o.foam === "basil" ? Array.from({ length: 14 }, () => `<circle cx="${26 + r() * 88}" cy="${TOP + 6 + r() * (surface - TOP - 8)}" r="${1 + r() * 1.6}" fill="#4f8a3e"/>`).join("") : ""}` : ""}
         <rect x="0" y="0" width="140" height="240" fill="url(#${id}g)"/>
       </g>
       <path d="M20 ${TOP} L120 ${TOP} L108 ${BOT} Q70 ${BOT + 8} 32 ${BOT} Z" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>

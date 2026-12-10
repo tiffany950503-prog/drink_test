@@ -32,12 +32,12 @@
     <div class="hero-grille" aria-hidden="true"></div>
 
     <div class="hero-text">
-      <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-chn">好<br/>天</span>一沐日 · 轉一桌台味好茶</p>
-      <p class="counter"><b id="h-idx">01</b> / <span id="h-total">08</span><span class="counter-line"></span><span id="h-cat">草仔粿系列</span></p>
-      <h1 class="h-name" id="h-name"><span>逮丸</span><em>奶茶</em></h1>
+      <p class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-chn">台<br/>灣</span>TAIWAN TEA · 新台式茶飲</p>
+      <p class="counter"><b id="h-idx">01</b> / <span id="h-total">08</span><span class="counter-line"></span><span id="h-cat">奶蓋茶</span>・店長推薦</p>
+      <h1 class="h-name" id="h-name"><span>高讚塔</span><em>烏龍綠</em></h1>
       <p class="h-desc" id="h-desc"></p>
       <div class="h-row">
-        <div class="h-price"><small>大杯</small><b>$<span id="h-price">75</span></b></div>
+        <div class="h-price"><small id="h-temp">冰飲</small><b>$<span id="h-price">70</span></b></div>
         <button class="btn-paper" id="h-view">看杯裡有什麼 →</button>
       </div>
       <div class="h-ctrl">
@@ -100,7 +100,7 @@
         <div class="diamond" aria-hidden="true"><span>春</span></div>
         <div class="cups" id="cups"></div>
       </div>
-      <div class="open-pill"><span class="led"></span>今仔日有開 · 甜度冰塊可調</div>
+      <div class="open-pill"><span class="led"></span>來店、外送皆享買 10 送 1</div>
     </div>
 
     <div class="pop" id="pop" hidden>
@@ -127,8 +127,10 @@
     <div class="mix-grid">
       <div class="mix-form">
         <fieldset>
-          <legend><span class="step">一</span>選一杯</legend>
+          <legend><span class="step">一</span>選一杯 <small>（<i class="rec">推</i>＝店長推薦）</small></legend>
+          <div class="chips tabs" id="mx-cat"></div>
           <div class="chips" id="mx-drink"></div>
+          <p class="mx-rule" id="mx-rule" hidden></p>
         </fieldset>
         <fieldset>
           <legend><span class="step">二</span>甜度</legend>
@@ -151,6 +153,7 @@
           <b>點 單</b><span>NO. <span id="slip-no">0001</span></span>
         </div>
         <div class="slip-body" id="slip-body"></div>
+        <p class="slip-promo" id="slip-promo"></p>
         <div class="slip-total"><span>小計</span><b>$<span id="slip-sum">0</span></b></div>
         <button class="btn-red" id="mx-add">加到這次的單 ＋</button>
         <div class="cart" id="cart"></div>
@@ -164,9 +167,10 @@
     <div class="sec-head light">
       <p class="sec-k">MENU BOARD · 價目表</p>
       <h2>老店價目板</h2>
-      <p class="sec-sub">大杯價格，整理自網路公開資料，實際以門市公告為準。</p>
+      <p class="sec-sub">2025「台灣情味」版菜單・單一杯型（熱 600cc／冰 660cc），實際以門市公告為準。</p>
     </div>
     <div class="board" id="board"></div>
+    <ul class="board-notes" id="board-notes"></ul>
   </section>
 
   <!-- ===== 配料：柑仔店玻璃罐 ===== -->
@@ -201,7 +205,7 @@
         <p class="foot-logo">一沐日</p>
         <p>台味手搖 · 轉一桌好茶</p>
       </div>
-      <p class="foot-note">這是一頁非官方的概念設計練習，品牌名稱與菜單屬原品牌所有；價格為網路資料整理，實際以門市公告為準。</p>
+      <p class="foot-note">這是一頁非官方的概念設計練習，品牌名稱與菜單屬原品牌所有；菜單依 2025「台灣情味」版整理，實際以門市公告為準。</p>
     </div>
   </footer>
 
