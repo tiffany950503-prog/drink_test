@@ -1,5 +1,7 @@
 # 一沐日・台味手搖｜轉一桌好茶（概念設計）
 
+![首頁圓桌](screenshots/hero.png)
+
 單頁網站（HTML + CSS + 原生 JavaScript，不需要建置），直接用瀏覽器打開 `index.html` 即可。
 
 互動手法參考 [restaurant-premium](https://github.com/alagappan567/restaurant-premium) 的「旋轉餐桌」概念，改成台灣在地風格：
